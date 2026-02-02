@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Development - DevJournal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="../index.html">DevJournal</a></h1>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="frontend.html">Frontend</a></li>
+                    <li><a href="backend.html" class="active">Backend</a></li>
+                    <li><a href="react.html">React</a></li>
+                    <li><a href="nextjs.html">Next.js</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" aria-label="Toggle Dark Mode">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <button id="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container notes-layout">
+        <aside class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#server">Server Concepts</a></li>
+                <li><a href="#databases">Databases</a></li>
+                <li><a href="#apis">APIs</a></li>
+                <li><a href="#auth">Authentication</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h2>Backend Development</h2>
+
+            <section id="server" class="note-section">
+                <details open>
+                    <summary>Server Concepts</summary>
+                    <div class="note-content">
+                        <p>The server is the computer program or device that provides functionality for other programs
+                            or devices, called "clients".</p>
+                        <h4>Node.js</h4>
+                        <p>JavaScript runtime built on Chrome's V8 JavaScript engine. Allows running JS on the server.
+                        </p>
+                    </div>
+                </details>
+            </section>
+
+            <section id="databases" class="note-section">
+                <details>
+                    <summary>Databases (SQL vs NoSQL)</summary>
+                    <div class="note-content">
+                        <h4>SQL (Relational)</h4>
+                        <p>Structured Query Language. Uses tables with fixed schemas. Examples: PostgreSQL, MySQL.</p>
+                        <h4>NoSQL (Non-Relational)</h4>
+                        <p>Flexible schemas. Examples: MongoDB (Document), Redis (Key-Value).</p>
+                    </div>
+                </details>
+            </section>
+
+            <section id="apis" class="note-section">
+                <details>
+                    <summary>APIs (REST & GraphQL)</summary>
+                    <div class="note-content">
+                        <h4>REST (Representational State Transfer)</h4>
+                        <p>Standard architectural style. Uses HTTP methods (GET, POST, PUT, DELETE).</p>
+                        <pre><code>GET /api/users
+POST /api/users
+GET /api/users/:id</code></pre>
+                        <h4>GraphQL</h4>
+                        <p>A query language for APIs. Clients ask for exactly what they need.</p>
+                    </div>
+                </details>
+            </section>
+
+            <section id="auth" class="note-section">
+                <details>
+                    <summary>Authentication & Authorization</summary>
+                    <div class="note-content">
+                        <ul>
+                            <li><strong>Authentication:</strong> Verifying who the user is (Login).</li>
+                            <li><strong>Authorization:</strong> Verifying what the user has access to.</li>
+                            <li><strong>JWT (JSON Web Tokens):</strong> Stateless authentication mechanism.</li>
+                        </ul>
+                    </div>
+                </details>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Development Journal. Built with HTML, CSS, and Vanilla JS.</p>
+        </div>
+    </footer>
+
+    <script src="../js/scripts.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next.js Development - DevJournal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="../index.html">DevJournal</a></h1>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="frontend.html">Frontend</a></li>
+                    <li><a href="backend.html">Backend</a></li>
+                    <li><a href="react.html">React</a></li>
+                    <li><a href="nextjs.html" class="active">Next.js</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" aria-label="Toggle Dark Mode">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <button id="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container notes-layout">
+        <aside class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#rendering">Rendering (SSR/SSG)</a></li>
+                <li><a href="#routing">File-System Routing</a></li>
+                <li><a href="#api">API Routes</a></li>
+                <li><a href="#optimization">Optimization</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h2>Next.js Development</h2>
+
+            <section id="rendering" class="note-section">
+                <details open>
+                    <summary>Pre-rendering (SSR, SSG, ISR)</summary>
+                    <div class="note-content">
+                        <h4>Static Site Generation (SSG)</h4>
+                        <p>The HTML is generated at build time and will be reused on each request.</p>
+                        <h4>Server-Side Rendering (SSR)</h4>
+                        <p>The HTML is generated on each request.</p>
+                        <h4>Incremental Static Regeneration (ISR)</h4>
+                        <p>Allows you to create or update static pages after you’ve built your site.</p>
+                        <pre><code>export async function getStaticProps() {
+  const res = await fetch('https://.../data')
+  const data = await res.json()
+  return { props: { data } }
+}</code></pre>
+                    </div>
+                </details>
+            </section>
+
+            <section id="routing" class="note-section">
+                <details>
+                    <summary>File-System Routing</summary>
+                    <div class="note-content">
+                        <p>Next.js has a file-system based router built on the concept of pages.</p>
+                        <ul>
+                            <li><code>pages/index.js</code> → <code>/</code></li>
+                            <li><code>pages/blog/first-post.js</code> → <code>/blog/first-post</code></li>
+                            <li><code>pages/blog/[slug].js</code> → Dynamic Routes</li>
+                        </ul>
+                        <p>In the App Router (newer), it uses <code>app/page.js</code> and folders.</p>
+                    </div>
+                </details>
+            </section>
+
+            <section id="api" class="note-section">
+                <details>
+                    <summary>API Routes</summary>
+                    <div class="note-content">
+                        <p>Next.js allows you to create API endpoints as Node.js serverless functions.</p>
+                        <pre><code>// pages/api/hello.js
+export default function handler(req, res) {
+  res.status(200).json({ text: 'Hello' });
+}</code></pre>
+                    </div>
+                </details>
+            </section>
+
+            <section id="optimization" class="note-section">
+                <details>
+                    <summary>Image & Font Optimization</summary>
+                    <div class="note-content">
+                        <h4>next/image</h4>
+                        <p>An extension of the HTML <code>&lt;img&gt;</code> element, evolved for the modern web.</p>
+                        <ul>
+                            <li>Size Optimization: Automatically serves correctly sized images.</li>
+                            <li>Visual Stability: Prevents Cumulative Layout Shift automatically.</li>
+                            <li>Faster Page Loads: Images are only loaded when they enter the viewport.</li>
+                        </ul>
+                    </div>
+                </details>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Development Journal. Built with HTML, CSS, and Vanilla JS.</p>
+        </div>
+    </footer>
+
+    <script src="../js/scripts.js"></script>
+</body>
+
+</html>

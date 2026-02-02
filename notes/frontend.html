@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Development - DevJournal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="../index.html">DevJournal</a></h1>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="frontend.html" class="active">Frontend</a></li>
+                    <li><a href="backend.html">Backend</a></li>
+                    <li><a href="react.html">React</a></li>
+                    <li><a href="nextjs.html">Next.js</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" aria-label="Toggle Dark Mode">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <button id="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container notes-layout">
+        <aside class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#html">HTML</a></li>
+                <li><a href="#css">CSS</a></li>
+                <li><a href="#javascript">JavaScript</a></li>
+                <li><a href="#dom">DOM Manipulation</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h2>Frontend Development</h2>
+
+            <section id="html" class="note-section">
+                <details open>
+                    <summary>HTML (HyperText Markup Language)</summary>
+                    <div class="note-content">
+                        <p>HTML is the standard markup language for creating Web pages.</p>
+                        <h4>Key Elements</h4>
+                        <ul>
+                            <li><strong>Semantic Tags:</strong> <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
+                                <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code> -
+                                Provide meaning to the structure.</li>
+                            <li><strong>Forms:</strong> <code>&lt;input&gt;</code>, <code>&lt;label&gt;</code>,
+                                <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code> - User input collection.</li>
+                        </ul>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;My First Heading&lt;/h1&gt;
+    &lt;p&gt;My first paragraph.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </details>
+            </section>
+
+            <section id="css" class="note-section">
+                <details>
+                    <summary>CSS (Cascading Style Sheets)</summary>
+                    <div class="note-content">
+                        <p>CSS describes how HTML elements are to be displayed on screen, paper, or in other media.</p>
+                        <h4>Layouts</h4>
+                        <ul>
+                            <li><strong>Flexbox:</strong> One-dimensional layout method. Great for aligning items in
+                                rows or columns.</li>
+                            <li><strong>CSS Grid:</strong> Two-dimensional layout system. Handles both rows and columns.
+                            </li>
+                        </ul>
+                        <h4>Responsive Design</h4>
+                        <p>Using media queries to adapt to different screen sizes.</p>
+                        <pre><code>@media (max-width: 600px) {
+  body {
+    background-color: lightblue;
+  }
+}</code></pre>
+                    </div>
+                </details>
+            </section>
+
+            <section id="javascript" class="note-section">
+                <details>
+                    <summary>JavaScript</summary>
+                    <div class="note-content">
+                        <p>JavaScript is the programming language of the Web.</p>
+                        <h4>ES6+ Features</h4>
+                        <ul>
+                            <li><strong>Arrow Functions:</strong> <code>const add = (a, b) =&gt; a + b;</code></li>
+                            <li><strong>Template Literals:</strong> <code>`Hello ${name}`</code></li>
+                            <li><strong>Destructuring:</strong> <code>const { name, age } = user;</code></li>
+                        </ul>
+                    </div>
+                </details>
+            </section>
+
+            <section id="dom" class="note-section">
+                <details>
+                    <summary>DOM Manipulation</summary>
+                    <div class="note-content">
+                        <p>The Document Object Model (DOM) is an interface for web documents.</p>
+                        <pre><code>// Select element
+const btn = document.getElementById('myBtn');
+
+// Add event listener
+btn.addEventListener('click', () => {
+    alert('Button clicked!');
+});</code></pre>
+                    </div>
+                </details>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Development Journal. Built with HTML, CSS, and Vanilla JS.</p>
+        </div>
+    </footer>
+
+    <script src="../js/scripts.js"></script>
+</body>
+
+</html>
