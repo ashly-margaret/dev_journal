@@ -56,6 +56,8 @@
             <ul>
                 <li><a href="#rendering">Rendering (SSR/SSG)</a></li>
                 <li><a href="#routing">File-System Routing</a></li>
+                <li><a href="#basic-page">Basic Page</a></li>
+                <li><a href="#app-router">App Router</a></li>
                 <li><a href="#api">API Routes</a></li>
                 <li><a href="#optimization">Optimization</a></li>
             </ul>
@@ -63,6 +65,72 @@
 
         <main class="content">
             <h2>Next.js Development</h2>
+
+            <section id="introduction" class="note-section">
+                <details open>
+                    <summary>Introduction</summary>
+                    <div class="note-content">
+                        Next.js is a powerful React framework for building fast, scalable, and SEO-friendly web
+                        applications. It provides built-in features like server-side rendering, static site generation,
+                        routing, and API handling to make development easier and production-ready. It's:
+
+                        <ul>
+                            <li>Built on React, making it easier to create modern, component-driven UIs.</li>
+                            <li>Server-Side Rendering (SSR) & Static Site Generation (SSG) improves SEO and performance
+                                by pre-rendering pages.</li>
+                            <li>Offers automatic bundling, code splitting, and asset optimization.</li>
+                            <li>Suitable for both small projects and enterprise-grade applications with full-stack
+                                support.</li>
+                        </ul>
+                        <p>Here you can just refer to the roadmap: <a href="../roadmap/nextjs.pdf"
+                                target="_blank">Next.js Roadmap PDF</a></p>
+                    </div>
+                </details>
+            </section>
+
+            <section id="benefits" class="note-section">
+                <details open>
+                    <summary>Why Next.js?</summary>
+                    <div class="note-content">
+                        <p>Next.js offers several advantages over traditional React development:</p>
+                        <ul>
+                            <li>Full-Stack Capabilities – Build frontend + backend APIs in one framework.</li>
+                            <li>Performance – Includes optimizations like code splitting, image handling, and caching by default.</li>
+                            <li>Industry Demand – Used by top companies (Netflix, TikTok, Uber, etc.).</li>
+                            <li>Future-Proof – Backed by Vercel and rapidly evolving with strong community support.</li>
+                        </ul>
+                    </div>
+                </details>
+            </section>
+
+              <section id="renderingStrategy" class="note-section">
+                <details open>
+                    <summary>Rendering Strategies</summary>
+                    <div class="note-content">
+                        <img src="../assets/renderingStrategies.webp" alt="Rendering Strategies">
+                        <br>
+                        <strong>SSG: Static Site Generation</strong>
+                        <ul>
+                            <li>Pages are generated at build time</li>
+                            <li>HTML is already ready before any user requests the page</li>
+                            <li>Server does NOT run code on each request</li>
+                        </ul>
+                        Think: Build once → serve the same HTML to everyone.
+
+                          <br>
+                        <strong>CSR: Client Side Rendering</strong>
+                        <ul>
+                           <li>Server sends almost empty HTML</li>
+                           <li>Browser downloads JavaScript</li>
+                           <li>JavaScript fetches data</li>
+                           <li>Page renders in the browser</li>
+                        </ul>
+                        Think: Server sends shell → browser builds the page.
+                    </div>
+                </details>
+
+             
+            </section>
 
             <section id="rendering" class="note-section">
                 <details open>
@@ -94,6 +162,70 @@
                             <li><code>pages/blog/[slug].js</code> → Dynamic Routes</li>
                         </ul>
                         <p>In the App Router (newer), it uses <code>app/page.js</code> and folders.</p>
+                    </div>
+                </details>
+            </section>
+
+            <section id="basic-page" class="note-section">
+                <details>
+                    <summary>Basic Page Structure (Pages Router)</summary>
+                    <div class="note-content">
+                        <p>A standard page in the Pages Router often includes data fetching methods.</p>
+                        <pre><code>// pages/index.js
+export default function Home({ posts }) {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Blog&lt;/h1&gt;
+      &lt;ul&gt;
+        {posts.map(post => (
+          &lt;li key={post.id}&gt;{post.title}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  )
+}
+
+// This function gets called at build time
+export async function getStaticProps() {
+  const res = await fetch('https://api.example.com/posts')
+  const posts = await res.json()
+
+  return {
+    props: {
+      posts,
+    },
+  }
+}</code></pre>
+                    </div>
+                </details>
+            </section>
+
+            <section id="app-router" class="note-section">
+                <details>
+                    <summary>App Router (Server Components)</summary>
+                    <div class="note-content">
+                        <p>In the new App Router (Next.js 13+), components are Server Components by default.</p>
+                        <pre><code>// app/page.js
+async function getData() {
+  const res = await fetch('https://api.example.com/data')
+  // The return value is *not* serialized
+  // You can return Date, Map, Set, etc.
+  if (!res.ok) {
+    throw new Error('Failed to fetch data')
+  }
+  return res.json()
+}
+
+export default async function Page() {
+  const data = await getData()
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Server Component Data&lt;/h1&gt;
+      &lt;pre&gt;{JSON.stringify(data, null, 2)}&lt;/pre&gt;
+    &lt;/main&gt;
+  )
+}</code></pre>
                     </div>
                 </details>
             </section>
